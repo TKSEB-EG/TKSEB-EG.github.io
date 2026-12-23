@@ -72,6 +72,12 @@ dd a{color:var(--ink); word-break:break-all}
 .warn li{margin:6px 0}
 footer{padding:32px 0 40px; color:var(--muted); font-size:14px}
 footer a{color:var(--ink)}
+.tabs{display:flex; gap:8px; margin:8px 0 0}
+.tabs a{flex:1; text-align:center; padding:10px 6px; border:2px solid var(--ink); border-radius:4px; color:var(--ink); text-decoration:none; font-weight:600; font-size:15px}
+.tabs a[aria-selected="true"]{background:var(--accent); color:var(--on-accent)}
+.tabs a:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.tabs .n{font-weight:400; font-size:13px}
+.panel{margin-top:16px}
 @media (max-width:420px){
   .row{flex-direction:column; gap:0}
   dd{text-align:right}
@@ -87,7 +93,13 @@ footer a{color:var(--ink)}
   </header>
 
   <main>
-    <h2>قنوات يوتيوب</h2>
+    <nav class="tabs" role="tablist" aria-label="الأقسام">
+      <a href="#youtube" role="tab" data-tab="youtube">يوتيوب <span class="n"></span></a>
+      <a href="#tiktok" role="tab" data-tab="tiktok">تيك توك <span class="n"></span></a>
+      <a href="#facebook" role="tab" data-tab="facebook">فيسبوك <span class="n"></span></a>
+    </nav>
+
+    <section class="panel" id="panel-youtube" data-panel="youtube" role="tabpanel">
 
     <article class="sheet" aria-labelledby="c1">
       <div class="sheet-top">
@@ -139,8 +151,10 @@ footer a{color:var(--ink)}
         </div>
       </div>
     </article>
+    </section>
 
-    <h2>حسابات تيك توك للبيع</h2>
+    <section class="panel" id="panel-tiktok" data-panel="tiktok" role="tabpanel" hidden>
+
     <article class="sheet" style="margin-top:16px">
       <div class="sheet-top"><strong>Jjanl</strong><span class="tag">تيك توك</span></div>
       <dl>
@@ -260,6 +274,16 @@ footer a{color:var(--ink)}
         </div>
       </div>
     </article>
+    </section>
+
+    <section class="panel" id="panel-facebook" data-panel="facebook" role="tabpanel" hidden>
+      <div class="soon">
+        <strong>حسابات وصفحات فيسبوك قريبًا.</strong>
+        لو بتدور على صفحة فيسبوك معينة، ابعت لنا طلبك وهنحاول نوفرها.
+        <div class="btns" style="margin-top:12px"><a class="btn main" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">اطلب صفحة</a></div>
+      </div>
+    </section>
+
     <div class="soon">
       <strong>عندنا قنوات متنوعة بأعداد وأرقام أقل وأعلى، وبأسعار على حسب المناسب لكل شخص.</strong>
       ابعت لنا المجال والميزانية اللي تناسبك على تليجرام، وهنرشحلك الأنسب.
@@ -282,5 +306,25 @@ footer a{color:var(--ink)}
     · قناة التحديثات: <a href="https://t.me/tkseb" target="_blank" rel="noopener">t.me/tkseb</a>
   </footer>
 </div>
+<script>
+(function(){
+  var names=["youtube","tiktok","facebook"];
+  var tabs=document.querySelectorAll("[data-tab]");
+  var panels=document.querySelectorAll("[data-panel]");
+  tabs.forEach(function(t){
+    var p=document.querySelector('[data-panel="'+t.dataset.tab+'"]');
+    var c=p.querySelectorAll(".sheet").length;
+    t.querySelector(".n").textContent=c?"("+c+")":"· قريبًا";
+  });
+  function show(){
+    var h=location.hash.replace("#","");
+    if(names.indexOf(h)<0)h="youtube";
+    tabs.forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.tab===h));});
+    panels.forEach(function(p){p.hidden=p.dataset.panel!==h;});
+  }
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
 </body>
 </html>
