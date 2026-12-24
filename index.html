@@ -97,6 +97,11 @@ footer a{color:var(--ink)}
 .qr canvas{display:none}
 .sheet.feat{outline:3px solid var(--accent); outline-offset:3px}
 .sheet-top .tag{margin-inline-start:6px}
+.float{position:fixed; top:calc(env(safe-area-inset-top,0px) + 8px); inset-inline-end:10px; z-index:50; display:flex; gap:6px; align-items:center}
+.float .sold{background:var(--accent); color:var(--on-accent); font-weight:600; font-size:13px; padding:4px 10px; border-radius:999px; border:2px solid var(--ink)}
+.wa-fab{background:#25D366; color:#073b1a; font-weight:700; font-size:13px; padding:4px 10px; border-radius:999px; border:2px solid var(--ink); text-decoration:none}
+.wa-fab:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.manage{margin-top:32px}
 @media (max-width:420px){
   .row{flex-direction:column; gap:0}
   dd{text-align:right}
@@ -104,6 +109,10 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="float">
+  <span class="sold">✅ +100 حساب اتباع</span>
+  <a class="wa-fab" href="https://wa.me/201143432879?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener" aria-label="تواصل على واتساب">واتساب</a>
+</div>
 <div class="wrap">
   <header>
     <div class="brand">TKSEB</div>
@@ -144,10 +153,12 @@ footer a{color:var(--ink)}
         <p>الاتفاق كله بيتأكد عليه كتابة قبل أي دفع.</p>
       </div>
     </details>
-    <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D8%B6%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%84%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener">اعرض حسابك على واتساب</a><a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a></div>
+    <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D8%B6%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%84%D9%84%D8%A8%D9%8A%D8%B9" target="_blank" rel="noopener">اعرض حسابك على واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
   </section>
 
   <main>
+    <p class="note" style="padding:0; margin:0 0 4px">الحسابات المعروضة هي المتاحة حاليًا بعد البيع، وبنضيف حسابات جديدة باستمرار. تابع قناتنا على تليجرام عشان توصلك أول بأول.</p>
+
     <nav class="tabs" role="tablist" aria-label="الأقسام">
       <a href="#youtube" role="tab" data-tab="youtube">يوتيوب <span class="n"></span></a>
       <a href="#tiktok" role="tab" data-tab="tiktok">تيك توك <span class="n"></span></a>
@@ -177,7 +188,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 8,500 جنيه (قابل للتفاوض البسيط)</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%82%D9%86%D8%A7%D8%A9%20TiTo%20Challenge" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.youtube.com/@TiTo.Challenge" target="_blank" rel="noopener">افتح القناة</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -202,7 +213,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 27,000 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%82%D9%86%D8%A7%D8%A9%20DJ%20ONYIFRANKO%20KENYA" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.youtube.com/@DjOnyifrankoKenya" target="_blank" rel="noopener">افتح القناة</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -232,7 +243,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 4,800 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D9%82%D9%86%D8%A7%D8%A9%20SENU%20MUSIC" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://youtube.com/@senu_music-x2e" target="_blank" rel="noopener">افتح القناة</a>
           <a class="btn" href="https://t.me/tkseb/3331" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -255,7 +266,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 3,100 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D9%82%D9%86%D8%A7%D8%A9%20Fares%20Saad%20Official" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.youtube.com/@Fares.Saad.Official" target="_blank" rel="noopener">افتح القناة</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -280,7 +291,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 19,000 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20Jjanl" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@janl_27" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -300,7 +311,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 4,000 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20%40infoverse35" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@infoverse35" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -321,7 +332,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 1,200 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20Quiz%20Hub" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@quizhub.mwg" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -342,7 +353,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 4,900 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20Anjum" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@nailart5544" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -363,7 +374,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 2,100 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20Jackiechan%20Uk" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@jackiechan.uk" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -384,7 +395,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 1,600 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D9%80%D8%AD%D8%B3%D8%A7%D8%A8%20Master.food" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.tiktok.com/@master.food70" target="_blank" rel="noopener">افتح الحساب</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -411,7 +422,7 @@ footer a{color:var(--ink)}
         <strong>السعر: 2,500 جنيه</strong>
         <div class="btns">
           <a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B5%D9%81%D8%AD%D8%A9%20Watch%20Ai%20Drama" target="_blank" rel="noopener">اسأل على واتساب</a>
-          <a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a>
+          <a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a>
           <a class="btn" href="https://www.facebook.com/profile.php?id=61592981743777" target="_blank" rel="noopener">افتح الصفحة</a>
           <a class="btn" href="https://t.me/tkseb" target="_blank" rel="noopener">اللقطات الأصلية</a>
         </div>
@@ -420,14 +431,14 @@ footer a{color:var(--ink)}
       <div class="soon">
         <strong>عايز صفحة فيسبوك تانية؟</strong>
         لو بتدور على صفحة فيسبوك معينة، ابعت لنا طلبك وهنحاول نوفرها.
-        <div class="btns" style="margin-top:12px"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83" target="_blank" rel="noopener">اطلب صفحة على واتساب</a><a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a></div>
+        <div class="btns" style="margin-top:12px"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83" target="_blank" rel="noopener">اطلب صفحة على واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
       </div>
     </section>
 
     <div class="soon">
       <strong>عندنا قنوات متنوعة بأعداد وأرقام أقل وأعلى، وبأسعار على حسب المناسب لكل شخص.</strong>
       ابعت لنا المجال والميزانية اللي تناسبك على تليجرام، وهنرشحلك الأنسب.
-      <div class="btns" style="margin-top:12px"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a></div>
+      <div class="btns" style="margin-top:12px"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
     </div>
 
     <h2>خطوات بنمشي عليها مع كل مشتري</h2>
@@ -441,15 +452,29 @@ footer a{color:var(--ink)}
     </div>
   </main>
 
-    <section class="contact" aria-labelledby="contact-h">
+    <section class="sell manage" aria-labelledby="manage-h">
+    <h2 id="manage-h">مش شرط تشتري حساب</h2>
+    <p>تقدر تتواصل معانا وندير حسابك وقنواتك، وننمّي حضورك على السوشيال ميديا، سواء كنت صانع محتوى أو صاحب منتج أو صاحب محل. وكمان تقدر تبدأ بحساب جديد تمامًا.</p>
+    <ul class="chips">
+      <li>إدارة حسابات</li>
+      <li>فكرة وسكريبت</li>
+      <li>تصوير ومونتاج</li>
+      <li>نشر ومتابعة الإحصائيات</li>
+      <li>بداية من الصفر</li>
+    </ul>
+    <p class="note" style="padding:0">النتيجة بتختلف من مشروع لمشروع حسب المحتوى والجمهور.</p>
+    <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">تواصل معنا على واتساب</h2>
     <p>امسح الكود بكاميرا الموبايل، أو دوس على الزر.</p>
     <div class="qr" id="qr" role="img" aria-label="كود QR لفتح محادثة واتساب مع TKSEB"></div>
-    <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener">افتح واتساب</a><a class="btn" href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a></div>
+    <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener">افتح واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
   </section>
 
   <footer>
-    للتواصل: <a href="https://wa.me/201143432879" target="_blank" rel="noopener">واتساب</a> · <a href="https://t.me/DM_tkseb" target="_blank" rel="noopener">تليجرام</a> · <a href="https://t.me/tkseb" target="_blank" rel="noopener">قناة التحديثات</a>
+    للتواصل: <a href="https://wa.me/201143432879" target="_blank" rel="noopener">واتساب</a> · <a href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a> · <a href="https://t.me/tkseb" target="_blank" rel="noopener">قناة التحديثات</a>
   </footer>
 </div>
 <script>
