@@ -611,7 +611,7 @@ footer a{color:var(--ink)}
 <h2>اطلب حساب</h2>
 <div class="pay">
 <div>ادفع كاش على الرقم</div>
-<strong dir="ltr" id="payno">01559601378</strong>
+<strong dir="ltr" id="payno">01559 ✱✱✱✱✱✱</strong>
 <button type="button" id="copyno">📋 نسخ الرقم</button>
 <div id="amount">اختار الحساب عشان يظهر المبلغ</div>
 </div>
@@ -639,7 +639,7 @@ function info(){var a=list[sel.value];if(sel.value===""||!a)return"اختار ا
  var f=Math.round(a.price*0.03);return"السعر "+a.price.toLocaleString("en")+" + عمولة 3% ("+f.toLocaleString("en")+") = "+(a.price+f).toLocaleString("en")+" جنيه";}
 sel.onchange=function(){out.textContent=info();};
 (function(){var b=document.getElementById("copyno"),n=document.getElementById("payno");
-function done(ok){b.textContent=ok?"✅ اتنسخ":"دوس مطوّل على الرقم وانسخه";setTimeout(function(){b.textContent="📋 نسخ الرقم";},2500);}
+function done(ok){if(!ok)n.textContent="01559601378";b.textContent=ok?"✅ اتنسخ":"دوس مطوّل على الرقم وانسخه";setTimeout(function(){b.textContent="📋 نسخ الرقم";},2500);}
 function old(){var t=document.createElement("textarea");t.value="01559601378";t.readOnly=true;t.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,11);var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();done(ok);}
 b.onclick=n.onclick=function(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText("01559601378").then(function(){done(true);},old);else old();};})();
 document.getElementById("orderForm").onsubmit=function(e){e.preventDefault();
