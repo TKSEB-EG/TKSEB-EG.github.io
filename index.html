@@ -592,7 +592,61 @@ footer a{color:var(--ink)}
     <div class="btns"><a class="btn main" href="https://wa.me/201143432879?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" rel="noopener">افتح واتساب</a><a class="btn" href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a></div>
   </section>
 
-  <footer>
+  <section id="order" class="sheet" dir="rtl" style="margin:24px auto;max-width:720px;padding:16px">
+<style>
+#order{border-radius:18px;padding:20px!important;border:1px solid rgba(128,128,128,.3);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#order h2{text-align:center;margin:0 0 14px;font-size:1.5rem}
+#order .pay{background:linear-gradient(135deg,#c8102e,#7a0b1d);color:#fff;border-radius:16px;padding:18px;text-align:center}
+#order #payno{display:block;font-size:2.1rem;font-weight:800;letter-spacing:2px;margin:6px 0;cursor:pointer;user-select:all;-webkit-user-select:all}
+#order #copyno{background:#fff;color:#7a0b1d;border:0;border-radius:999px;padding:10px 28px;font:inherit;font-weight:700;cursor:pointer}
+#order #amount{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);font-weight:700}
+#order label{display:block;margin:16px 0 6px;font-weight:700}
+#order input,#order select{width:100%;box-sizing:border-box;padding:14px;font:inherit;font-size:16px;color:inherit;background:rgba(128,128,128,.1);border:1.5px solid rgba(128,128,128,.35);border-radius:12px;outline:none}
+#order select option{color:#111;background:#fff}
+#order input:focus,#order select:focus{border-color:#25a35a;box-shadow:0 0 0 3px rgba(37,163,90,.25)}
+#order input[type=file]{border-style:dashed;text-align:center}
+#order p{font-size:.85rem;opacity:.8}
+#order button[type=submit]{width:100%;padding:16px;border:0;border-radius:12px;background:#1f8f4e;color:#fff;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer}
+</style>
+<h2>اطلب حساب</h2>
+<div class="pay">
+<div>ادفع كاش على الرقم</div>
+<strong dir="ltr" id="payno">01559601378</strong>
+<button type="button" id="copyno">📋 نسخ الرقم</button>
+<div id="amount">اختار الحساب عشان يظهر المبلغ</div>
+</div>
+<form id="orderForm">
+<label for="acc">اختار الحساب</label><select id="acc" required><option value="">اختار...</option></select>
+<label for="mail">بريد النقل</label><input id="mail" type="email" dir="ltr" required>
+<label for="from">رقم الكاش اللي حوّلت منه</label><input id="from" inputmode="tel" dir="ltr" required>
+<label for="shot">اسكرين الإيداع</label><input id="shot" type="file" accept="image/*" required>
+<p><strong>الصورة مش بتتبعت تلقائي:</strong> بعد ما واتساب يفتح، ارفقها في الشات. ماتبعتش أي باسورد. الطلب بيتأكد بعد وصول الفلوس للمحفظة.</p>
+<button type="submit">إرسال على واتساب</button>
+</form>
+</section>
+<script>(function(){
+var sel=document.getElementById("acc"),out=document.getElementById("amount"),list=[];
+document.querySelectorAll("article.sheet").forEach(function(c){
+ var n=c.querySelector(".sheet-top strong"),pr=c.querySelector(".price strong");if(!n)return;
+ var name=n.textContent.trim(),t=pr?pr.textContent:"",m=t.match(/\d[\d,]*/),v=m?Number(m[0].replace(/,/g,"")):0;
+ if(!/جنيه/.test(t))v=0;
+ var tag=c.closest("[id^=panel-]"),pl=tag?({youtube:"يوتيوب",tiktok:"تيك توك",facebook:"فيسبوك"})[tag.id.slice(6)]||"":"";
+ list.push({name:name+(pl?" - "+pl:""),price:v});
+ sel.add(new Option(list[list.length-1].name,String(list.length-1)));
+});
+function info(){var a=list[sel.value];if(sel.value===""||!a)return"اختار الحساب عشان يظهر المبلغ";
+ if(!a.price)return"المبلغ: اتفق على السعر على واتساب قبل التحويل";
+ var f=Math.round(a.price*0.03);return"السعر "+a.price.toLocaleString("en")+" + عمولة 3% ("+f.toLocaleString("en")+") = "+(a.price+f).toLocaleString("en")+" جنيه";}
+sel.onchange=function(){out.textContent=info();};
+(function(){var b=document.getElementById("copyno"),n=document.getElementById("payno");
+function done(ok){b.textContent=ok?"✅ اتنسخ":"دوس مطوّل على الرقم وانسخه";setTimeout(function(){b.textContent="📋 نسخ الرقم";},2500);}
+function old(){var t=document.createElement("textarea");t.value="01559601378";t.readOnly=true;t.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,11);var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();done(ok);}
+b.onclick=n.onclick=function(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText("01559601378").then(function(){done(true);},old);else old();};})();
+document.getElementById("orderForm").onsubmit=function(e){e.preventDefault();
+ var msg="طلب جديد\nالحساب: "+list[sel.value].name+"\n"+info()+"\nبريد النقل: "+document.getElementById("mail").value+"\nحوّلت من رقم: "+document.getElementById("from").value+"\nهرفق اسكرين الإيداع هنا";
+ location.href="https://wa.me/201143432879?text="+encodeURIComponent(msg);};
+})();</script>
+<footer>
     للتواصل: <a href="https://wa.me/201143432879" target="_blank" rel="noopener">واتساب</a> · <a href="https://t.me/DMTKSEB" target="_blank" rel="noopener">تليجرام</a> · <a href="https://t.me/tkseb" target="_blank" rel="noopener">قناة التحديثات</a>
   </footer>
 </div>
@@ -650,6 +704,28 @@ footer a{color:var(--ink)}
 })();
 </script>
 <style>.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.shot{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:6px;cursor:pointer}dialog.zoom{border:0;padding:0;background:transparent;max-width:95vw;max-height:95vh}dialog.zoom img{display:block;max-width:95vw;max-height:92vh}dialog.zoom::backdrop{background:rgba(0,0,0,.85)}</style>
+<style id="pro">
+header{text-align:center;padding:40px 0 24px}header .lead{margin:0 auto}
+h1{background:linear-gradient(90deg,var(--ink),#b08900);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sheet{border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(10,20,30,.14);margin-bottom:22px}
+.sheet-top{background:linear-gradient(135deg,#14202b,#2b4158);color:#fff;border-bottom:3px solid var(--accent);padding:18px}
+.tag{border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:2px 12px;margin-inline-start:6px}
+article dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+article dl .row{display:block;text-align:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+article dl .row dt{font-size:12.5px}article dl .row dd{text-align:center;font-size:16px;overflow-wrap:anywhere}
+.price{border-top:1px solid var(--line);flex-direction:column;text-align:center}
+.price>strong{font-size:22px}
+.btns{width:100%;justify-content:center}
+.btn{border:1px solid var(--line);border-radius:12px;flex:1 1 40%;text-align:center}
+.btn.main{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.tabs a{border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.tabs a[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+.sell,.warn,.soon{border:1px solid var(--line);border-radius:20px}
+.chips li{border-radius:999px;padding:4px 14px}
+.shot{border-radius:12px!important;border:1px solid var(--line)}
+@media(max-width:420px){.shots{grid-template-columns:repeat(2,1fr)!important}}
+</style>
 <dialog class="zoom"><img alt=""></dialog>
 <script>(function(){var d=document.querySelector("dialog.zoom");document.addEventListener("click",function(e){if(e.target.classList.contains("shot")){var i=d.querySelector("img");i.src=e.target.src;i.alt=e.target.alt;d.showModal();}});d.addEventListener("click",function(){d.close();});})();</script>
 </body>
