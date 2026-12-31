@@ -631,7 +631,13 @@ document.querySelectorAll("article.sheet").forEach(function(c){
  var name=n.textContent.trim(),t=pr?pr.textContent:"",m=t.match(/\d[\d,]*/),v=m?Number(m[0].replace(/,/g,"")):0;
  if(!/جنيه/.test(t))v=0;
  var tag=c.closest("[id^=panel-]"),pl=tag?({youtube:"يوتيوب",tiktok:"تيك توك",facebook:"فيسبوك"})[tag.id.slice(6)]||"":"";
- list.push({name:name+(pl?" - "+pl:""),price:v});
+ var d=["الاسم: "+name];if(pl)d.push("المنصة: "+pl);
+ c.querySelectorAll("dl .row").forEach(function(r){var k=r.querySelector("dt"),x=r.querySelector("dd");if(k&&x)d.push(k.textContent.trim()+": "+x.textContent.trim().replace(/\s+/g," "))});
+ var seen=[];c.querySelectorAll("a[href]").forEach(function(a){var h=a.href;if(h.indexOf("wa.me")<0&&seen.indexOf(h)<0){seen.push(h);d.push("الرابط: "+h)}});
+ if(t)d.push(t.trim());
+ var det=d.join("\n");
+ c.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href="https://wa.me/201143432879?text="+encodeURIComponent("أنا مهتم بالحساب ده:\n"+det)});
+ list.push({name:name+(pl?" - "+pl:""),price:v,det:det});
  sel.add(new Option(list[list.length-1].name,String(list.length-1)));
 });
 function info(){var a=list[sel.value];if(sel.value===""||!a)return"اختار الحساب عشان يظهر المبلغ";
@@ -643,7 +649,7 @@ function done(ok){if(!ok)n.textContent="01559601378";b.textContent=ok?"✅ ات�
 function old(){var t=document.createElement("textarea");t.value="01559601378";t.readOnly=true;t.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,11);var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();done(ok);}
 b.onclick=n.onclick=function(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText("01559601378").then(function(){done(true);},old);else old();};})();
 document.getElementById("orderForm").onsubmit=function(e){e.preventDefault();
- var msg="طلب جديد\nالحساب: "+list[sel.value].name+"\n"+info()+"\nبريد النقل: "+document.getElementById("mail").value+"\nحوّلت من رقم: "+document.getElementById("from").value+"\nهرفق اسكرين الإيداع هنا";
+ var msg="طلب جديد\n\nبيانات الحساب:\n"+list[sel.value].det+"\n\nبيانات الدفع:\n"+info()+"\nبريد النقل: "+document.getElementById("mail").value+"\nحوّلت من رقم: "+document.getElementById("from").value+"\nهرفق اسكرين الإيداع هنا";
  location.href="https://wa.me/201143432879?text="+encodeURIComponent(msg);};
 })();</script>
 
@@ -963,5 +969,9 @@ html body .ny em{font-size:1.4em!important}
 html body .ny span{font-size:clamp(14px,4.2vw,22px)!important;font-weight:700}
 html body .ny a{font-size:18px!important;padding:11px 36px!important}
 html body #help .hgrid a{display:flex!important;align-items:center;justify-content:center;white-space:nowrap;min-height:60px!important;height:60px;padding:4px!important;font-size:14px!important}
+</style><style>
+html body .ny p{font-size:clamp(17px,5.2vw,30px)!important}
+html body .ny strong{font-size:clamp(27px,9vw,56px)!important;white-space:normal!important;max-width:100%}
+html body .ny em{font-size:1.3em!important;display:inline-block}
 </style></body>
 </html>
