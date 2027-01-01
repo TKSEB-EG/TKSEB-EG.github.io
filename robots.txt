@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tkseb-eg.github.io/sitemap.xml
